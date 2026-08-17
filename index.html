@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ANTONIN · Saison 1</title>
+
+<!--
+  ============================================================
+  OÙ METTRE LES PHOTOS
+  ============================================================
+  Chaque emplacement est marqué par un bloc :
+      <span class="thumb"><span>PHOTO : ...</span></span>
+  Tu le remplaces par :
+      <img class="thumb" src="img/nom.jpg" alt="">
+
+  Crée un dossier /img à côté de ce fichier.
+  Format : 16/9, 1200px de large, JPG.
+
+  Le héro (grande image du haut) : cherche "METS TA PHOTO ICI"
+  dans le CSS et décommente la ligne background-image.
+  ============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:      oklch(0.15 0.008 25);
+  --bg-2:    oklch(0.21 0.010 25);
+  --card:    oklch(0.25 0.012 25);
+  --ink:     oklch(0.97 0.004 25);
+  --muted:   oklch(0.68 0.012 25);
+  --dim:     oklch(0.52 0.012 25);
+  --red:     oklch(0.55 0.215 26);
+  --green:   oklch(0.72 0.17 148);
+  --ease:    cubic-bezier(0.16,1,0.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:'Archivo',system-ui,sans-serif;
+  line-height:1.5;overflow-x:hidden;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* ---------------- barre du haut ---------------- */
+.top{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;gap:22px;padding:14px 18px;
+  background:linear-gradient(to bottom,oklch(0.10 0.01 25 / .95),transparent);
+  transition:background .4s var(--ease);
+}
+.top.solid{background:oklch(0.11 0.01 25 / .97)}
+.mark{
+  font-family:'Archivo Black',sans-serif;color:var(--red);
+  font-size:20px;letter-spacing:-.045em;text-transform:uppercase;
+}
+.nav{display:none;gap:18px;font-size:13.5px;color:var(--muted)}
+.avatar{
+  margin-left:auto;width:30px;height:30px;border-radius:4px;
+  background:linear-gradient(135deg,var(--red),oklch(0.45 0.15 30));
+  display:grid;place-items:center;font-size:13px;font-weight:700;
+}
+@media(min-width:760px){.nav{display:flex}.top{padding:16px 42px}}
+
+/* ---------------- héro ---------------- */
+.hero{
+  position:relative;min-height:92svh;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 18px 34px;
+  /* METS TA PHOTO ICI :
+     background-image:url('img/hero.jpg'); */
+  background-color:var(--bg-2);
+  background-image:
+    radial-gradient(120% 90% at 72% 18%, oklch(0.34 0.06 28) 0%, transparent 62%),
+    radial-gradient(90% 70% at 18% 78%, oklch(0.27 0.04 260) 0%, transparent 60%);
+  background-size:cover;background-position:center;
+}
+.hero::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,var(--bg) 2%,transparent 55%),
+             linear-gradient(to right,oklch(0.13 0.01 25 / .8),transparent 70%);
+}
+.hero > *{position:relative;z-index:2}
+
+.hero-title{
+  font-family:'Archivo Black',sans-serif;
+  font-size:clamp(3.4rem,17vw,7.5rem);
+  line-height:.85;letter-spacing:-.04em;text-transform:uppercase;
+  margin-bottom:18px;
+}
+.facts{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  font-size:13.5px;color:var(--muted);margin-bottom:16px;
+}
+.match{color:var(--green);font-weight:600}
+.badge{border:1px solid var(--dim);padding:1px 6px;font-size:11.5px;border-radius:2px}
+.hd{border:1px solid var(--dim);padding:0 5px;font-size:10.5px;border-radius:2px;letter-spacing:.05em}
+.synopsis{max-width:46ch;font-size:15px;color:var(--muted);margin-bottom:26px}
+.synopsis b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:12px 24px;border-radius:4px;font-weight:600;font-size:15px;
+  transition:transform .2s var(--ease),background .2s var(--ease);min-height:46px;
+}
+.btn:active{transform:scale(.97)}
+.btn-play{background:var(--ink);color:oklch(0.13 0.01 25)}
+.btn-play:hover{background:oklch(0.86 0.004 25)}
+.btn-list{background:oklch(0.42 0.012 25 / .75);color:var(--ink)}
+.btn-list:hover{background:oklch(0.48 0.012 25 / .8)}
+.btn-list.on .ico::before{content:'✓'}
+.ico{font-size:17px;line-height:1}
+.ico::before{content:'＋'}
+@media(min-width:760px){
+  .hero{padding:0 42px 64px}
+  .hero-title{font-size:clamp(5rem,11vw,9rem)}
+}
+
+/* ---------------- sections ---------------- */
+.wrap{padding:0 18px 8px}
+@media(min-width:760px){.wrap{padding:0 42px 8px}}
+h2.row-title{font-size:17px;font-weight:700;letter-spacing:-.01em;margin:44px 0 14px}
+@media(min-width:760px){h2.row-title{font-size:21px;margin-top:58px}}
+
+.season-bar{display:flex;align-items:center;justify-content:space-between;margin:44px 0 6px}
+.season-bar h2{font-size:17px;font-weight:700}
+.season-tag{font-size:13px;color:var(--muted);border:1px solid var(--card);border-radius:3px;padding:5px 11px}
+@media(min-width:760px){.season-bar h2{font-size:21px}}
+
+/* ---------------- épisodes ---------------- */
+ul.eps{list-style:none;margin-top:16px;display:grid;gap:34px}
+.ep{display:grid;grid-template-columns:1fr;width:100%;text-align:left;cursor:pointer}
+
+.thumb{
+  grid-area:1/1;width:100%;aspect-ratio:16/9;
+  border-radius:6px;object-fit:cover;
+  background:linear-gradient(140deg,var(--card),var(--bg-2));
+  border:1px solid oklch(0.29 0.012 25);
+  display:grid;place-items:center;padding:14px;text-align:center;
+  transition:transform .35s var(--ease);
+}
+.ep:hover .thumb{transform:scale(1.012)}
+.thumb span{font-size:10px;letter-spacing:.18em;color:var(--dim);line-height:1.7}
+
+.ep-no{
+  grid-area:1/1;align-self:end;justify-self:start;z-index:2;
+  margin:0 0 -14px 12px;
+  font-family:'Archivo Black',sans-serif;
+  font-size:72px;line-height:.75;
+  color:oklch(0.14 0.008 25 / .5);
+  -webkit-text-stroke:2px oklch(0.94 0.004 25 / .9);
+  text-shadow:0 2px 20px oklch(0.08 0 0 / .85), 0 0 8px oklch(0.08 0 0 / .7);
+  pointer-events:none;
+}
+.ep > span:last-child{grid-area:2/1;padding:20px 2px 0}
+.ep-head{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.ep-name{font-size:19px;font-weight:700;letter-spacing:-.015em}
+.ep-time{font-size:13px;color:var(--dim);white-space:nowrap}
+.ep-desc{
+  font-size:14.5px;color:var(--muted);margin-top:8px;max-width:56ch;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.ep.open .ep-desc{-webkit-line-clamp:unset;overflow:visible}
+.ep-more{
+  font-size:13.5px;color:var(--muted);margin-top:12px;
+  padding-left:12px;border-left:1px solid var(--card);
+  max-width:56ch;display:none;
+}
+.ep.open .ep-more{display:block}
+.ep::after{
+  grid-area:3/1;content:'Plus d\'infos  ⌄';
+  margin-top:14px;padding-left:2px;
+  font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+}
+.ep.open::after{content:'Replier  ⌃'}
+@media(min-width:760px){
+  ul.eps{grid-template-columns:1fr 1fr;gap:44px 26px}
+  .ep-no{font-size:88px;margin-bottom:-18px}
+  .ep-name{font-size:21px}
+}
+
+/* ---------------- carrousels ---------------- */
+.rail{
+  display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding-bottom:10px;scrollbar-width:none;
+  margin:0 -18px;padding-left:18px;padding-right:18px;
+}
+.rail::-webkit-scrollbar{display:none}
+@media(min-width:760px){.rail{margin:0 -42px;padding-left:42px;padding-right:42px;gap:11px}}
+
+.card{flex:0 0 176px;scroll-snap-align:start;transition:transform .3s var(--ease)}
+.card:hover{transform:scale(1.04)}
+.card .art{
+  aspect-ratio:16/9;border-radius:4px;
+  background:linear-gradient(150deg,var(--card),var(--bg-2));
+  display:grid;place-items:center;padding:12px;text-align:center;
+  border:1px solid oklch(0.30 0.012 25);
+}
+.card .art b{font-size:12.5px;font-weight:700;line-height:1.3}
+.card p{font-size:12px;color:var(--dim);margin-top:7px;line-height:1.4}
+@media(min-width:760px){.card{flex:0 0 240px}.card .art b{font-size:14px}}
+
+/* top 5 */
+.top5{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px 12px}
+.top5::-webkit-scrollbar{display:none}
+@media(min-width:760px){.top5{margin:0 -42px;padding:0 42px 12px}}
+.t5{flex:0 0 auto;display:flex;align-items:center;gap:2px}
+.t5 .num{
+  font-family:'Archivo Black',sans-serif;font-size:86px;line-height:.8;
+  color:var(--bg-2);-webkit-text-stroke:2px oklch(0.34 0.012 25);
+}
+.t5 .lbl{
+  width:112px;height:132px;border-radius:4px;
+  background:linear-gradient(160deg,var(--card),var(--bg-2));
+  border:1px solid oklch(0.30 0.012 25);
+  display:grid;place-items:center;padding:12px;text-align:center;
+  font-size:12.5px;font-weight:600;line-height:1.3;
+}
+@media(min-width:760px){.t5 .num{font-size:120px}.t5 .lbl{width:148px;height:172px;font-size:14px}}
+
+/* ---------------- infos ---------------- */
+.info{margin:56px 0 0;padding-top:30px;border-top:1px solid var(--bg-2);display:grid;gap:26px}
+@media(min-width:760px){.info{grid-template-columns:1fr 1fr;gap:44px}}
+.info h3{font-size:12px;letter-spacing:.13em;color:var(--dim);text-transform:uppercase;margin-bottom:12px}
+.info p{font-size:14px;color:var(--muted);line-height:1.75}
+.info p .n{color:var(--ink);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.tag{font-size:12.5px;color:var(--muted);background:var(--bg-2);border-radius:3px;padding:5px 10px}
+
+/* ---------------- fin ---------------- */
+.next{margin:64px 0 90px;padding:28px 22px;background:var(--bg-2);border-radius:6px}
+.next .k{font-size:11.5px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.next h3{
+  font-family:'Archivo Black',sans-serif;
+  font-size:clamp(1.6rem,7.5vw,2.6rem);letter-spacing:-.03em;
+  margin:8px 0 12px;text-transform:uppercase;
+}
+.next p{font-size:14.5px;color:var(--muted);max-width:46ch;margin-bottom:22px}
+
+/* ---------------- faux lecteur ---------------- */
+.player{
+  position:fixed;inset:0;z-index:100;background:oklch(0.08 0.006 25);
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  gap:26px;padding:30px;text-align:center;
+}
+.player.on{display:flex}
+.spin{
+  width:52px;height:52px;border-radius:50%;
+  border:3px solid oklch(0.28 0.012 25);border-top-color:var(--red);
+  animation:spin .9s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.player .msg{max-width:34ch}
+.player .msg strong{display:block;font-size:17px;margin-bottom:8px}
+.player .msg span{font-size:14px;color:var(--muted)}
+.player .close{
+  font-size:13px;color:var(--muted);
+  border:1px solid var(--card);border-radius:4px;padding:11px 20px;min-height:44px;
+}
+.hidden{display:none}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="mark">ANTONIX</div>
+  <nav class="nav"><span>Accueil</span><span>Séries</span><span>Films</span><span>Ma liste</span></nav>
+  <div class="avatar">A</div>
+</header>
+
+<section class="hero">
+  <h1 class="hero-title">Antonin</h1>
+  <div class="facts">
+    <span class="match">97 % de correspondance</span>
+    <span>1998</span>
+    <span class="badge">16+</span>
+    <span>1 saison · 9 épisodes</span>
+    <span class="hd">HD</span>
+  </div>
+  <p class="synopsis">
+    Né dans un village que personne n'a jamais su situer, un gardien de but trop lourd
+    devient une grande tige, monte une boîte de plantes, traverse trois villes
+    et finit par adopter un chien à Bordeaux.
+    <b>Comédie familiale. Beaucoup d'animaux. Fin non écrite.</b>
+  </p>
+  <div class="cta">
+    <button class="btn btn-play" id="play">▶ Lecture</button>
+    <button class="btn btn-list" id="list"><span class="ico"></span> Ma liste</button>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="season-bar">
+    <h2>Épisodes</h2>
+    <span class="season-tag">Saison 1</span>
+  </div>
+
+  <ul class="eps" id="eps">
+
+    <li><button class="ep">
+      <span class="ep-no">1</span>
+      <img class="thumb" src="img/01-famille.jpg" alt="Christelle, Gilles, ma sœur jumelle et moi dans la poussette double">
+      <span>
+        <span class="ep-head"><span class="ep-name">Édition double</span><span class="ep-time">16 août 1998</span></span>
+        <span class="ep-desc">Arrivé en duo avec ma sœur jumelle. Tout le monde trouve qu'on se ressemble. Nous, on cherche encore.</span>
+        <span class="ep-more">Je lui répète depuis vingt-huit ans qu'elle a été adoptée le même jour, par pure coïncidence. Elle commence à douter. Christelle et Gilles ne confirment ni ne démentent, ce qui en dit long.</span>
+      </span>
+    </button></li>
+
+    <li><button class="ep">
+      <span class="ep-no">2</span>
+      <img class="thumb" src="img/02-droue.jpg" alt="Carte de France avec Droue-sur-Drouette et Bordeaux">
+      <span>
+        <span class="ep-head"><span class="ep-name">Droue-sur-Drouette</span><span class="ep-time">les années champs</span></span>
+        <span class="ep-desc">Toute mon enfance ici. Il faut afficher la France entière pour arriver à le situer, ce qui répond déjà à la question de la taille du village.</span>
+        <span class="ep-more">Il y a une rivière, la Drouette. Le village s'appelle Droue. Personne n'a jamais cherché plus loin, et honnêtement ils ont eu raison. Plus de champs que d'habitants.</span>
+      </span>
+    </button></li>
+
+    <li><button class="ep">
+      <span class="ep-no">3</span>
+      <img class="thumb" src="img/03-gardien.jpg" alt="L'équipe de foot d'Épernon, le gardien en maillot bleu">
+      <span>
+        <span class="ep-head"><span class="ep-name">Gardien de but</span><span class="ep-time">l'ère du foot</span></span>
+        <span class="ep-desc">Placé dans les cages pour des raisons purement tactiques. La tactique étant que j'étais trop gros pour courir. Facile à repérer sur la photo : c'est le seul en bleu.</span>
+        <span class="ep-more">Le maillot était sponsorisé par McDonald's. Personne dans le club n'a relevé l'ironie, et surtout personne n'a jamais formulé la vraie raison de mon poste à voix haute. Je les en remercie encore.</span>
+      </span>
+    </button></li>
+
+    <li><button class="ep">
+      <span class="ep-no">4</span>
+      <span class="thumb"><span>PHOTO : MOI AU LYCÉE<br>APRÈS LA POUSSÉE</span></span>
+      <span>
+        <span class="ep-head"><span class="ep-name">La grande tige</span><span class="ep-time">première à terminale</span></span>
+        <span class="ep-desc">Un été. Le gardien de but rond est revenu en septembre sous la forme d'une asperge, sans étape intermédiaire.</span>
+        <span class="ep-more">Retournement de situation le plus brutal de la série. Les scénaristes n'ont fourni aucune explication, et aucune photo de la transition n'a survécu.</span>
+      </span>
+    </button></li>
+
+    <li><button class="ep">
+      <span class="ep-no">5</span>
+      <span class="thumb"><span>PHOTO : PÉRIODE IUT</span></span>
+      <span>
+        <span class="ep-head"><span class="ep-name">Techniques de commercialisation</span><span class="ep-time">2 ans</span></span>
+        <span class="ep-desc">Deux ans d'IUT TC. J'y ai surtout appris à parler avec assurance de sujets que je découvrais en direct.</span>
+        <span class="ep-more">Compétence encore utilisée quotidiennement, y compris pendant cette présentation.</span>
+      </span>
+    </button></li>
+
+    <li><button class="ep">
+      <span class="ep-no">6</span>
+      <span class="thumb"><span>PHOTO : LA ROCHELLE<br>OU GOMETTE ET COSETTE</span></span>
+      <span>
+        <span class="ep-head"><span class="ep-name">La Rochelle</span><span class="ep-time">école de commerce</span></span>
+        <span class="ep-desc">École de commerce, un labrador nommé Gomette et un chat nommé Cosette. Le casting animalier était de loin le plus stable de cette période.</span>
+        <span class="ep-more">Oui, Gomette et Cosette. Non, ce n'était pas concerté. Personne ne s'en est rendu compte avant plusieurs années.</span>
+      </span>
+    </button></li>
+
+    <li><button class="ep">
+      <span class="ep-no">7</span>
+      <span class="thumb"><span>PHOTO : LES KITS DE PLANTES</span></span>
+      <span>
+        <span class="ep-head"><span class="ep-name">Prêtes à pousser</span><span class="ep-time">l'épisode entrepreneur</span></span>
+        <span class="ep-desc">J'ai monté une boîte de plantes prêtes à pousser. Le concept fonctionnait nettement mieux que ma capacité personnelle à faire pousser quoi que ce soit.</span>
+        <span class="ep-more">Tout était dans le kit : le pot, la terre, les graines, la notice. Il ne manquait qu'un fondateur avec la main verte.</span>
+      </span>
+    </button></li>
+
+    <li><button class="ep">
+      <span class="ep-no">8</span>
+      <span class="thumb"><span>PHOTO : MOI CHEZ DOCTOLIB<br>OU À NANTES</span></span>
+      <span>
+        <span class="ep-head"><span class="ep-name">Nantes</span><span class="ep-time">4 ans</span></span>
+        <span class="ep-desc">Quatre ans à Nantes, dont deux ans et demi chez Doctolib. Je suis parti à peu près au moment où j'ai enfin compris le plan du tram.</span>
+        <span class="ep-more">Meilleure saison en termes de critiques. La ville n'a rien fait de mal, c'est moi qui suis parti.</span>
+      </span>
+    </button></li>
+
+    <li><button class="ep">
+      <span class="ep-no">9</span>
+      <span class="thumb"><span>PHOTO : BALCO<br>LE JOUR DE L'ADOPTION</span></span>
+      <span>
+        <span class="ep-head"><span class="ep-name">Bordeaux, et Balco</span><span class="ep-time">épisode en cours</span></span>
+        <span class="ep-desc">Arrivée récente à Bordeaux, suivie de très près par l'adoption de Balco. Il a pris le meilleur côté du canapé le premier jour et ne l'a jamais rendu.</span>
+        <span class="ep-more">Devenu instantanément le personnage le plus populaire de la série. Un spin-off centré sur lui est régulièrement évoqué, principalement par moi.</span>
+      </span>
+    </button></li>
+
+  </ul>
+
+  <h2 class="row-title">Scènes bonus</h2>
+  <div class="rail">
+    <div class="card">
+      <div class="art"><b>Le concours de mannequinat</b></div>
+      <p>Inscrit à mon insu. J'y suis allé quand même.</p>
+    </div>
+    <div class="card">
+      <div class="art"><b>Capitaine Antonin</b></div>
+      <p>Permis bateau obtenu. Bateau non obtenu.</p>
+    </div>
+    <div class="card">
+      <div class="art"><b>Gomette &amp; Cosette</b></div>
+      <p>Un labrador, un chat, zéro concertation sur les prénoms.</p>
+    </div>
+    <div class="card">
+      <div class="art"><b>Le neveu</b></div>
+      <p>Nouveau personnage. Déjà favori du public.</p>
+    </div>
+    <div class="card">
+      <div class="art"><b>Le côté droit du canapé</b></div>
+      <p>Perdu en 2025. Aucun recours envisagé.</p>
+    </div>
+  </div>
+
+  <h2 class="row-title">Top 5 des sujets récurrents</h2>
+  <div class="top5">
+    <div class="t5"><span class="num">1</span><span class="lbl">Balco</span></div>
+    <div class="t5"><span class="num">2</span><span class="lbl">L'UBB</span></div>
+    <div class="t5"><span class="num">3</span><span class="lbl">Ma sœur, adoptée</span></div>
+    <div class="t5"><span class="num">4</span><span class="lbl">Les plantes que je n'arrose pas</span></div>
+    <div class="t5"><span class="num">5</span><span class="lbl">Le village à droite</span></div>
+  </div>
+
+  <div class="info">
+    <div>
+      <h3>Distribution</h3>
+      <p>
+        <span class="n">Christelle et Gilles</span> · production exécutive, depuis 1998<br>
+        <span class="n">Ma sœur jumelle</span> · second rôle principal, statut d'adoption non élucidé<br>
+        <span class="n">Balco</span> · vole toutes les scènes où il apparaît<br>
+        <span class="n">Franck</span> · meilleur ami, présent dans tous les bons épisodes<br>
+        <span class="n">Le neveu</span> · arrivé récemment, déjà indispensable
+      </p>
+    </div>
+    <div>
+      <h3>Ce titre contient</h3>
+      <div class="tags">
+        <span class="tag">Samedis banalisés pour l'UBB</span>
+        <span class="tag">Un chien omniprésent</span>
+        <span class="tag">Un village introuvable</span>
+        <span class="tag">Anecdotes de gardien de but</span>
+        <span class="tag">Un permis bateau sans bateau</span>
+        <span class="tag">Beaucoup de prénoms en -ette</span>
+      </div>
+      <h3 style="margin-top:24px">Avertissement</h3>
+      <p>Un samedi sur deux est déjà réservé. Ce n'est pas négociable, et ce n'est pas moi qui ai fait le calendrier.</p>
+    </div>
+  </div>
+
+  <h2 class="row-title">Prochainement</h2>
+  <div class="rail">
+    <div class="card">
+      <div class="art"><b>Reprise du rugby</b></div>
+      <p>Septembre. Aucune préparation physique prévue.</p>
+    </div>
+    <div class="card">
+      <div class="art"><b>Un bateau</b></div>
+      <p>Le permis attend depuis des années.</p>
+    </div>
+    <div class="card">
+      <div class="art"><b>Une plante qui survit</b></div>
+      <p>Projet au long cours.</p>
+    </div>
+  </div>
+
+  <div class="next">
+    <p class="k">Saison 2 · en préparation</p>
+    <h3>Recherche second rôle</h3>
+    <p>Le casting n'est pas complet. Le personnage principal cherche quelqu'un pour la suite,
+       de préférence quelqu'un qui trouve ça drôle qu'on lui présente sa vie sous forme de série.
+       Les candidatures se font en personne, autour d'un verre.</p>
+    <button class="btn btn-play" id="play2">▶ Postuler</button>
+  </div>
+
+</main>
+
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Lecteur">
+  <div class="spin" id="spin"></div>
+  <div class="msg hidden" id="msg">
+    <strong>Ce titre n'est pas disponible dans votre région.</strong>
+    <span>Il va falloir demander directement à l'intéressé. Il est juste en face de vous.</span>
+  </div>
+  <button class="close hidden" id="close">Revenir</button>
+</div>
+
+<script>
+(function(){
+  var top = document.getElementById('top');
+  addEventListener('scroll', function(){
+    top.classList.toggle('solid', scrollY > 60);
+  }, {passive:true});
+
+  document.getElementById('eps').addEventListener('click', function(e){
+    var ep = e.target.closest('.ep');
+    if(ep) ep.classList.toggle('open');
+  });
+
+  var list = document.getElementById('list');
+  list.addEventListener('click', function(){
+    var on = list.classList.toggle('on');
+    list.lastChild.textContent = on ? ' Dans ma liste' : ' Ma liste';
+  });
+
+  var player = document.getElementById('player'),
+      spin   = document.getElementById('spin'),
+      msg    = document.getElementById('msg'),
+      close  = document.getElementById('close'),
+      timer;
+
+  function open(){
+    player.classList.add('on');
+    spin.classList.remove('hidden');
+    msg.classList.add('hidden');
+    close.classList.add('hidden');
+    clearTimeout(timer);
+    timer = setTimeout(function(){
+      spin.classList.add('hidden');
+      msg.classList.remove('hidden');
+      close.classList.remove('hidden');
+      close.focus();
+    }, 2600);
+  }
+  function shut(){ player.classList.remove('on'); clearTimeout(timer); }
+
+  document.getElementById('play').addEventListener('click', open);
+  document.getElementById('play2').addEventListener('click', open);
+  close.addEventListener('click', shut);
+  addEventListener('keydown', function(e){ if(e.key === 'Escape') shut(); });
+})();
+</script>
+
+</body>
+</html>
